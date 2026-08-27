@@ -8,10 +8,13 @@ import { AIInsights } from '@/components/AIInsights';
 import { TrendTimeline } from '@/components/TrendTimeline';
 import { PlatformFilter } from '@/components/PlatformFilter';
 import { TopicDetail } from '@/components/TopicDetail';
+import { StatsView } from '@/components/StatsView';
 import { PLATFORM_LIST } from '@/lib/crawlers';
 import type { HotResponse, HotTopic } from '@/types';
 
 const fetcher = (url: string) => fetch(url).then((r) => r.json());
+
+type ViewMode = 'constellation' | 'stats';
 
 export default function HomePage() {
   const { data, error, isLoading, mutate } = useSWR<{ data: HotResponse[]; updateTime: string }>(
@@ -23,6 +26,7 @@ export default function HomePage() {
   const [selectedPlatforms, setSelectedPlatforms] = useState<string[]>([]);
   const [selectedTopic, setSelectedTopic] = useState<HotTopic | null>(null);
   const [selectedTopicPlatform, setSelectedTopicPlatform] = useState<string>('');
+  const [viewMode, setViewMode] = useState<ViewMode>('constellation');
 
   const filteredResponses = useMemo(() => {
     if (!data?.data) return [];
@@ -51,15 +55,40 @@ export default function HomePage() {
   return (
     <div className="flex flex-col h-screen overflow-hidden">
       <header className="flex items-center justify-between px-6 py-3 border-b border-white/5">
-        <div className="flex items-center gap-3">
-          <motion.div
-            animate={{ scale: [1, 1.1, 1] }}
-            transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-            aria-hidden="true"
-            className="w-2 h-2 rounded-full bg-neon-cyan glow-cyan"
-          />
-          <h1 className="text-lg font-bold text-gradient">Hot Monitor</h1>
-          <span className="text-xs text-white/50">热度星座</span>
+        <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
+            <motion.div
+              animate={{ scale: [1, 1.1, 1] }}
+              transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+              aria-hidden="true"
+              className="w-2 h-2 rounded-full bg-neon-cyan glow-cyan"
+            />
+            <h1 className="text-lg font-bold text-gradient">Hot Monitor</h1>
+          </div>
+          <div className="flex items-center gap-1 p-0.5 rounded-lg bg-white/5 border border-white/10" role="group" aria-label="视图切换">
+            <button
+              onClick={() => setViewMode('constellation')}
+              aria-pressed={viewMode === 'constellation'}
+              className={`px-3 py-1 rounded-md text-xs font-medium transition-all cursor-pointer ${
+                viewMode === 'constellation'
+                  ? 'bg-white/10 text-neon-cyan'
+                  : 'text-white/50 hover:text-white/80'
+              }`}
+            >
+              星座
+            </button>
+            <button
+              onClick={() => setViewMode('stats')}
+              aria-pressed={viewMode === 'stats'}
+              className={`px-3 py-1 rounded-md text-xs font-medium transition-all cursor-pointer ${
+                viewMode === 'stats'
+                  ? 'bg-white/10 text-neon-cyan'
+                  : 'text-white/50 hover:text-white/80'
+              }`}
+            >
+              统计
+            </button>
+          </div>
         </div>
 
         <div className="flex items-center gap-4">
@@ -120,16 +149,22 @@ export default function HomePage() {
             </div>
           )}
 
-          {data && (
+          {data && viewMode === 'constellation' && (
             <HeatConstellation responses={filteredResponses} onSelectTopic={handleSelectTopic} />
+          )}
+
+          {data && viewMode === 'stats' && (
+            <StatsView responses={filteredResponses} onSelectTopic={handleSelectTopic} />
           )}
         </div>
 
-        <aside className="w-[380px] border-l border-white/5 p-4 flex flex-col gap-4">
-          <div className="flex-1 min-h-0">
-            <AIInsights responses={filteredResponses} />
-          </div>
-        </aside>
+        {viewMode === 'constellation' && (
+          <aside className="w-[380px] border-l border-white/5 p-4 flex flex-col gap-4">
+            <div className="flex-1 min-h-0">
+              <AIInsights responses={filteredResponses} />
+            </div>
+          </aside>
+        )}
       </div>
 
       <footer className="px-6 py-2 border-t border-white/5">

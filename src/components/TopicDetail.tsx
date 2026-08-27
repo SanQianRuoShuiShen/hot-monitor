@@ -44,7 +44,7 @@ export function TopicDetail({ topic, platform, onClose }: TopicDetailProps) {
             role="dialog"
             aria-modal="true"
             aria-label={`${getPlatformLabel(platform)}热点详情：${topic.title}`}
-            className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-[90%] max-w-md"
+            className="fixed left-1/2 top-[20%] -translate-x-1/2 -translate-y-1/2 z-50 w-[90%] max-w-md"
           >
             <div
               className="glass rounded-2xl overflow-hidden border"

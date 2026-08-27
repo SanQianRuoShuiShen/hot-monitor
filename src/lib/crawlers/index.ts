@@ -22,7 +22,7 @@ export function getCrawler(name: string): CrawlerAdapter | undefined {
 }
 
 export async function fetchAll(platforms?: string[]): Promise<HotResponse[]> {
-  const targets = platforms
+  const targets = platforms && platforms.length > 0
     ? Object.entries(crawlers).filter(([key]) => platforms.includes(key))
     : Object.entries(crawlers);
 

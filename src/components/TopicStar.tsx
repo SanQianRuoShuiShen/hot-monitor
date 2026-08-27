@@ -12,11 +12,12 @@ interface TopicStarProps {
   x: number;
   y: number;
   index: number;
+  showLabel?: boolean;
   onSelect: (topic: HotTopic) => void;
 }
 
 function hotToRadius(hot: number): number {
-  return 8 + (hot / 100) * 32;
+  return 5 + (hot / 100) * 16;
 }
 
 function hotToPulseDuration(hot: number): number {
@@ -24,16 +25,16 @@ function hotToPulseDuration(hot: number): number {
 }
 
 function hotToGlowOpacity(hot: number): number {
-  return 0.15 + (hot / 100) * 0.35;
+  return 0.12 + (hot / 100) * 0.28;
 }
 
-export function TopicStar({ topic, platform, x, y, index, onSelect }: TopicStarProps) {
+export function TopicStar({ topic, platform, x, y, index, showLabel = false, onSelect }: TopicStarProps) {
   const [isHovered, setIsHovered] = useState(false);
   const color = getPlatformColor(platform);
   const radius = hotToRadius(topic.hot);
   const pulseDuration = hotToPulseDuration(topic.hot);
   const glowOpacity = hotToGlowOpacity(topic.hot);
-  const showLabel = topic.hot > 70 || isHovered;
+  const displayLabel = showLabel || isHovered;
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter' || e.key === ' ') {
@@ -94,17 +95,25 @@ export function TopicStar({ topic, platform, x, y, index, onSelect }: TopicStarP
         opacity={isHovered ? 1 : 0.4}
       />
 
-      {showLabel && (
+      {displayLabel && (
         <motion.text
           x={x}
           y={y - radius - 6}
           textAnchor="middle"
-          className="pointer-events-none fill-white"
-          style={{ fontSize: '11px', fontWeight: 500 }}
+          className="pointer-events-none"
+          style={{
+            fontSize: '10px',
+            fontWeight: 600,
+            fill: '#ffffff',
+            paintOrder: 'stroke',
+            stroke: '#000005',
+            strokeWidth: 3,
+            strokeLinejoin: 'round',
+          }}
           initial={{ opacity: 0, y: y - radius - 2 }}
           animate={{ opacity: 1, y: y - radius - 6 }}
         >
-          {truncate(topic.title, 12)}
+          {truncate(topic.title, 8)}
         </motion.text>
       )}
 

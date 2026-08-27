@@ -9,6 +9,8 @@ export const SUMMARY_SYSTEM = `你是一个资深热点新闻分析师。你的�
 4. 末尾给出"今日关键词"（3-5 个词）
 5. 评估整体舆论情感倾向
 
+重要：直接输出 JSON，不要任何思考过程、解释或其他文本。
+
 输出必须是合法 JSON，格式如下：
 {
   "date": "YYYY-MM-DD",
@@ -34,6 +36,8 @@ export const TREND_SYSTEM = `你是一个趋势分析师。分析热点话题的
 2. emerging: 新兴话题（首次出现）
 3. declining: 衰退话题（热度下降）
 4. spreading: 跨平台传播趋势（某话题从单平台扩散到多平台）
+
+重要：直接输出 JSON，不要任何思考过程、解释或其他文本。
 
 输出合法 JSON：
 {

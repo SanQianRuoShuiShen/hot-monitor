@@ -199,6 +199,23 @@ function SummaryView({ summary, onRefresh }: { summary: any; onRefresh: () => vo
 }
 
 function TrendView({ trend, onRefresh }: { trend: any; onRefresh: () => void }) {
+  // If trend is a string (raw text fallback), display it directly
+  if (typeof trend === 'string') {
+    return (
+      <div className="space-y-3">
+        <div className="rounded-lg bg-white/5 border border-white/10 p-3 text-xs text-white/70 leading-relaxed whitespace-pre-wrap max-h-[400px] overflow-y-auto custom-scroll">
+          {trend}
+        </div>
+        <button
+          onClick={onRefresh}
+          className="w-full rounded-lg bg-white/5 border border-white/10 py-2 text-xs text-white/70 hover:bg-white/10 transition-colors cursor-pointer"
+        >
+          重新分析
+        </button>
+      </div>
+    );
+  }
+
   const sections = [
     { key: 'rising', label: '上升', color: 'text-green-400', icon: '↑' },
     { key: 'emerging', label: '新兴', color: 'text-neon-cyan', icon: '✦' },
